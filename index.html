@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>심리 카드 포스</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 20px; margin:0; background:#fff; }
+  h1 { margin-bottom: 20px; }
+  #cardSelector { display: none; margin-top: 20px; }
+  select { font-size: 18px; padding: 10px; margin: 5px; }
+  #result { font-size: 20px; margin-top: 30px; color: #333; line-height:1.6; font-weight:bold; white-space:pre-line; }
+</style>
+</head>
+<body>
+
+<h1>심리 카드 포스</h1>
+
+<div id="cardSelector">
+  <label for="cardSelect">카드를 선택하세요:</label>
+  <select id="cardSelect">
+    <!-- 52장 카드 모두 -->
+    <option value="card1">1</option><option value="card2">2</option><option value="card3">3</option>
+    <option value="card4">4</option><option value="card5">5</option><option value="card6">6</option>
+    <option value="card7">7</option><option value="card8">8</option><option value="card9">9</option>
+    <option value="card10">10</option><option value="card11">11</option><option value="card12">12</option>
+    <option value="card13">13</option><option value="card14">14</option><option value="card15">15</option>
+    <option value="card16">16</option><option value="card17">17</option><option value="card18">18</option>
+    <option value="card19">19</option><option value="card20">20</option><option value="card21">21</option>
+    <option value="card22">22</option><option value="card23">23</option><option value="card24">24</option>
+    <option value="card25">25</option><option value="card26">26</option><option value="card27">27</option>
+    <option value="card28">28</option><option value="card29">29</option><option value="card30">30</option>
+    <option value="card31">31</option><option value="card32">32</option><option value="card33">33</option>
+    <option value="card34">34</option><option value="card35">35</option><option value="card36">36</option>
+    <option value="card37">37</option><option value="card38">38</option><option value="card39">39</option>
+    <option value="card40">40</option><option value="card41">41</option><option value="card42">42</option>
+    <option value="card43">43</option><option value="card44">44</option><option value="card45">45</option>
+    <option value="card46">46</option><option value="card47">47</option><option value="card48">48</option>
+    <option value="card49">49</option><option value="card50">50</option><option value="card51">51</option>
+    <option value="card52">52</option>
+  </select>
+</div>
+
+<div id="result"></div>
+
+<script>
+let tapCount = 0;
+let lastTap = 0;
+
+// 3번 터치 감지
+function handleTap(e) {
+    if (e.target.tagName === 'SELECT') return;
+    const now = new Date().getTime();
+    if (now - lastTap < 500) { tapCount++; } else { tapCount = 1; }
+    lastTap = now;
+    if (tapCount === 3) {
+        document.getElementById('cardSelector').style.display = 'block';
+        tapCount = 0;
+    }
+}
+
+document.body.addEventListener('touchend', handleTap);
+document.body.addEventListener('click', handleTap);
+
+// 카드 선택 즉시 닫기 + 심리 메시지 표시
+document.getElementById('cardSelect').addEventListener('change', function() {
+    const card = this.value;
+    document.getElementById('cardSelector').style.display = 'none';
+    document.getElementById('result').innerText = psychMessage[card] || "자연스럽게 마음속에서 선택한 것이 떠오를 것입니다.";
+});
+
+// 카드 언급 없이 심리 유도 메시지 52장
+const psychMessage = {
+"card1":"지금 당신의 마음 속에서 뭔가가 선명하게 떠오르기 시작합니다.\n잠시 눈을 감고 그 느낌을 따라가 보세요.\n자연스럽게 집중이 한 곳으로 모여듭니다.",
+"card2":"머릿속에서 떠오르는 이미지를 따라가면 점점 뚜렷한 느낌이 나타납니다.\n느낌에 따라 손을 움직이는 순간, 마음속의 선택이 선명해집니다.",
+"card3":"조용히 숨을 고르고 마음을 비우면, 스스로의 선택이 자연스럽게 나타납니다.\n그 흐름을 따라가 보세요.",
+"card4":"잠시 눈을 감고 집중하세요.\n자연스럽게 떠오르는 것이 마음속에서 명확해집니다.",
+"card5":"마음속에서 어떤 것이 스르르 떠오르는 느낌을 느끼면서, 그 흐름을 그대로 따르세요.",
+"card6":"지금 이 순간 마음속에서 느껴지는 감각에 집중하면, 선택이 자연스럽게 정해집니다.",
+"card7":"마음을 편안하게 하고 내면의 흐름을 따라가면, 어떤 것이 선택되는지 자연스럽게 알 수 있습니다.",
+"card8":"숨을 고르고 마음을 스르르 풀어주면, 무언가가 뚜렷하게 떠오르기 시작합니다.",
+"card9":"잠시 멈추고 느껴보세요.\n마음속에서 자연스럽게 한 가지가 떠오릅니다.",
+"card10":"조용히 집중하면, 선택이 자연스럽게 눈앞에 떠오르는 듯한 느낌을 받을 수 있습니다.",
+"card11":"마음을 비우고 떠오르는 감각을 따라가 보세요.\n선택이 자연스럽게 나타납니다.",
+"card12":"지금 이 순간 마음의 흐름을 따라가면, 스스로 선택하게 되는 느낌을 느낄 수 있습니다.",
+"card13":"잠시 눈을 감고 마음을 고요히 하면, 자연스럽게 한 가지가 떠오릅니다.",
+"card14":"흐르는 감각을 느끼면서, 마음속에서 선택이 선명해지기 시작합니다.",
+"card15":"지금 느껴지는 직감에 따라 집중하면, 자연스럽게 한 가지가 떠오릅니다.",
+"card16":"잠시 호흡을 깊게 하고 마음을 스르르 비우면, 선택이 자연스럽게 나타납니다.",
+"card17":"내면의 흐름을 따라가면, 마음속에서 한 가지가 점점 명확해집니다.",
+"card18":"조용히 집중하며 느낌을 따라가면, 선택이 자연스럽게 정해집니다.",
+"card19":"마음을 편하게 하고 내면의 감각을 따라가면, 자연스럽게 선택이 나타납니다.",
+"card20":"숨을 고르고 마음속의 흐름을 느끼면, 어떤 것이 떠오르는지 분명히 알 수 있습니다.",
+"card21":"잠시 눈을 감고 느끼는 흐름에 따라가면, 선택이 자연스럽게 떠오릅니다.",
+"card22":"마음속의 감각을 느끼며, 자연스럽게 한 가지가 명확해집니다.",
+"card23":"조용히 호흡하며 내면의 흐름을 따라가면, 선택이 자연스럽게 나타납니다.",
+"card24":"마음을 비우고 감각에 집중하면, 떠오르는 것이 자연스럽게 선택됩니다.",
+"card25":"지금 이 순간의 감각을 느끼면서, 선택이 자연스럽게 결정됩니다.",
+"card26":"잠시 멈추고 내면의 흐름을 따라가면, 자연스럽게 한 가지가 떠오릅니다.",
+"card27":"마음을 고요히 하고 흐름을 따라가면, 선택이 점점 명확해집니다.",
+"card28":"조용히 내면의 감각을 느끼면서, 자연스럽게 선택이 나타납니다.",
+"card29":"숨을 고르고 집중하면, 마음속에서 선택이 자연스럽게 떠오릅니다.",
+"card30":"마음을 편안히 하고 흐름을 느끼면, 한 가지가 자연스럽게 선명해집니다.",
+"card31":"잠시 눈을 감고 내면의 감각을 따라가면, 선택이 자연스럽게 나타납니다.",
+"card32":"조용히 집중하며 떠오르는 것을 따라가면, 자연스럽게 선택됩니다.",
+"card33":"마음속의 흐름을 느끼고 따라가면, 선택이 점점 명확해집니다.",
+"card34":"숨을 고르고 편안히 하면, 자연스럽게 한 가지가 떠오릅니다.",
+"card35":"내면의 감각을 따라가면, 선택이 자연스럽게 나타납니다.",
+"card36":"잠시 고요히 마음을 비우면, 자연스럽게 선택이 나타납니다.",
+"card37":"조용히 흐름을 느끼면, 마음속에서 선택이 떠오릅니다.",
+"card38":"마음을 편하게 하고 내면의 감각을 따라가면, 선택이 자연스럽게 정해집니다.",
+"card39":"숨을 고르고 흐름을 느끼면, 자연스럽게 한 가지가 떠오릅니다.",
+"card40":"잠시 집중하면, 마음속에서 무엇인가가 자연스럽게 선택됩니다.",
+"card41":"마음을 고요히 하고 떠오르는 감각을 느끼면, 자연스럽게 선택이 명확해집니다.",
+"card42":"잠시 숨을 고르고 흐름을 따라가면, 선택이 자연스럽게 나타납니다.",
+"card43":"조용히 마음속 감각을 느끼며, 자연스럽게 한 가지가 선명해집니다.",
+"card44":"내면의 흐름을 따라가면, 선택이 점점 분명하게 나타납니다.",
+"card45":"잠시 고요히 집중하면, 마음속에서 자연스럽게 선택이 떠오릅니다.",
+"card46":"숨을 고르고 내면의 감각을 따라가면, 자연스럽게 선택이 정해집니다.",
+"card47":"조용히 흐름을 느끼며 마음속에서 선택이 나타납니다.",
+"card48":"마음을 비우고 내면의 감각을 따라가면, 자연스럽게 한 가지가 선명해집니다.",
+"card49":"잠시 집중하고 흐름을 느끼면, 선택이 마음속에서 자연스럽게 떠오릅니다.",
+"card50":"숨을 고르고 마음을 편하게 하면, 자연스럽게 선택이 나타납니다.",
+"card51":"조용히 감각을 느끼면서, 자연스럽게 한 가지가 떠오릅니다.",
+"card52":"마음을 고요히 하고 흐름을 따라가면, 선택이 자연스럽게 나타납니다."
+};
+</script>
+
+</body>
+</html>
